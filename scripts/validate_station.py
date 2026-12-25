@@ -5,7 +5,7 @@
 
 Checks what can be checked mechanically - page, fonts, section order, sign and
 background length, red bullets, score total against item count, star items, SP
-question rows, the official dialogue header, teach-back, table widths, and escape
+question rows, the official dialogue header, table widths, and escape
 sequences that PowerShell 5.1 leaves behind. It does not judge clinical content,
 anchors or realism; a station that passes still needs a human review and a page-by-
 page look at the rendered document.
@@ -273,12 +273,6 @@ def validate(path: Path, rules: dict) -> Report:
         questions = sum(1 for r in dialogue.rows[1:] if QUESTION.search(r.cells[2].text.strip()))
         cap = rules["sp"]["dialogue_question_rows_max"]
         report.add(PASS if questions <= cap else FAIL, f"對白表提問列 ≤{cap}", f"{questions} 列以問號結尾")
-
-    # Teach-back
-    if stype and stype.get("teach_back_required"):
-        text = "\n".join(p.text for p in paragraphs) + "\n".join(c.text for t in tables for r in t.rows for c in r.cells)
-        has = re.search(r"teach[\s-]?back|回述|複述|請病人.*說一次", text, re.I)
-        report.add(PASS if has else FAIL, "Teach-back", "" if has else "全文找不到 Teach-back／回述")
 
     # Table widths
     over = []

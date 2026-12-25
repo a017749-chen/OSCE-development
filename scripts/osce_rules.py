@@ -90,7 +90,7 @@ def station_red_lines(rules: dict) -> str:
         f"- **{t['history']['name']}站**：LQQOPERA 群組 ≤{int(t['history']['lqqopera_max_fraction'] * 100)}%，"
         "把分數留給鑑別線索、危險因子、ICE。",
         f"- **{t['physical']['name']}站**：腹部依 {order}（**聽診在叩、觸之前**）。",
-        f"- **{t['communication']['name']}站**、**{t['explanation']['name']}站**：**Teach-back 不可省略**。",
+        f"- **{t['communication']['name']}站**、**{t['explanation']['name']}站**：{rules['teach_back_guidance']}",
         f"- 全部站型：{rules['station']['minutes']} 分鐘可完成；鑑別診斷 ≥{lim['differentials_min']} 個；"
         f"提示卡 ≤{lim['cue_cards_max']} 張；檢查報告 A4 ≤{lim['report_pages_max']} 頁（純文字 ≤{lim['text_report_pages_max']} 頁）；"
         f"考生指引測驗主題 ≤{lim['candidate_tasks_max']} 個紅色 ●；背景資料與告示牌病患資訊各 ≤{lim['candidate_background_chars']} 字；"

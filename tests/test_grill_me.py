@@ -14,6 +14,11 @@ spec.loader.exec_module(grill_me)
 
 
 class TestGrillMePromptGenerator(unittest.TestCase):
+    def test_teach_back_is_optional_in_authoring_prompt(self):
+        prompt = grill_me.build_osce_prompt({"station_type": "醫病溝通與衛教站"})
+        self.assertIn("Teach-back（請病人用自己的話說明）為選用", prompt)
+        self.assertNotIn("Teach-back 不可省略", prompt)
+
     def test_is_medical_profession(self):
         self.assertTrue(grill_me.is_medical_profession("醫學系／醫師"))
         self.assertTrue(grill_me.is_medical_profession("一般外科醫師"))

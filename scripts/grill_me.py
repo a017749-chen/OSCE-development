@@ -224,7 +224,7 @@ def run_interactive_grill_me(output_filename: str = "OSCE_Authoring_Prompt.md") 
     config["primary_objective"] = obj if obj else "能主動傾聽病患擔憂，展現同理心並共同擬定切合生活之照護計畫"
 
     task = input("考生 8 分鐘內的核心任務 (如: 完成傷口評估衛教並確認理解／建立服藥同盟): ").strip()
-    config["core_task"] = task if task else "完成臨床照護說明、探詢生活困難並進行 Teach-back 雙向確認"
+    config["core_task"] = task if task else "說明照護計畫、探詢生活困難並討論可行的下一步"
 
     comp = input("目標能力領域 (如: 病人照護、同理溝通、全人反思、專業技能): ").strip()
     config["target_competencies"] = comp if comp else "同理溝通、全人照護、專業素養、病人安全"
