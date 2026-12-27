@@ -40,6 +40,20 @@ class StationToolTests(unittest.TestCase):
         self.assertEqual(failed, {})
         self.assertEqual(report.station_type, "explanation")
 
+    def test_communication_and_explanation_need_no_teach_back(self):
+        import docx
+
+        for kind in ("communication", "explanation"):
+            with self.subTest(kind=kind):
+                station = copy.deepcopy(EXAMPLE)
+                station["station_type"] = kind
+                path = self.build(station, kind + ".docx")
+                self.assertNotRegex(docx.Document(path)._element.xml, r"(?i)teach[- ]?back|回述|複述")
+                results, report = self.results(path)
+                self.assertEqual(report.station_type, kind)
+                self.assertNotIn("Teach-back", results)
+                self.assertFalse([k for k, (status, _) in results.items() if status in ("FAIL", "WARN")])
+
     def test_score_total_follows_the_item_count(self):
         station = copy.deepcopy(EXAMPLE)
         station["checklist"] = station["checklist"][:10]
@@ -53,7 +67,6 @@ class StationToolTests(unittest.TestCase):
             "questions": lambda s: [row.update(question=True) for row in s["sp"]["dialogue"]],
             "stars": lambda s: [item.pop("star", None) for item in s["checklist"]],
             "differentials": lambda s: s["examiner"].update(differentials=["一", "二"]),
-            "teach-back": lambda s: s["sp"].update(dialogue=s["sp"]["dialogue"][:-1]),
         }
         for name, spoil in cases.items():
             station = copy.deepcopy(EXAMPLE)

@@ -237,10 +237,6 @@ def check_station(s: dict, rules: dict):
     questions = sum(1 for row in s["sp"]["dialogue"] if row.get("question"))
     if questions > rules["sp"]["dialogue_question_rows_max"]:
         problems.append(f"對白表提問列 {questions} 列，上限 {rules['sp']['dialogue_question_rows_max']}")
-    if rules["station_types"].get(s["station_type"], {}).get("teach_back_required"):
-        if not any("teach" in row.get("frame", "").lower() or "回述" in row.get("frame", "")
-                   for row in s["sp"]["dialogue"]):
-            problems.append("溝通／病情解釋站需要 Teach-back 對白列（frame 寫 Teach-back）")
     if problems:
         raise StationError("教案內容違反硬規格：\n- " + "\n- ".join(problems))
 

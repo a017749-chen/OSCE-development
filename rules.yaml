@@ -69,6 +69,11 @@ sp:
   dialogue_columns: ["病歷架構", "醫師對 SP 說的話", "SP 的回應或提問"]
   dialogue_columns_cm: [3.5, 6.5, 5.5]
 
+# 出題時依評量目標選用，文件驗證不以關鍵字判分。
+teach_back_guidance: >-
+  Teach-back（請病人用自己的話說明）為選用。預設不加回述對白、評分項或固定結尾，未採用不扣分。
+  若目標是確認病人能說明返家步驟等，可安排回述。SP 受邀後才回應，評考生如何引導及澄清誤解，勿與確認理解重複計分。
+
 station_types:
   history:
     name: 病史詢問
@@ -84,12 +89,10 @@ station_types:
     name: 醫病溝通與衛教
     template: "3.試題參考格式-空白+例句(SP  醫病溝通與衛教).docx"
     dialogue_third_column: "SP 的回應或提問"
-    teach_back_required: true
   explanation:
     name: 病情解釋及臨床處置
     template: "4.試題參考格式-空白+例句(SP  病情解釋及臨床處置).docx"
     dialogue_third_column: "SP 的回應或提問"
-    teach_back_required: true
 
 # 非醫學職類可選。第四向度是考官質性回饋，不計分。
 narrative:
